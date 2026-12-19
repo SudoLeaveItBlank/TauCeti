@@ -11,6 +11,8 @@ public import TauCeti.Topology.MetricSpace.Arclength.Basic
 public import TauCeti.Topology.MappingSpace.FreeLoop.Basic
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Topology.EMetricSpace.BoundedVariation
+import TauCeti.Topology.PathComponent
+import TauCeti.Topology.Homotopy.Homotopic.With
 
 /-!
 # Loop length and arclength parametrization
