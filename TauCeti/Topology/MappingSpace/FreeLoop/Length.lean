@@ -228,7 +228,8 @@ theorem exists_lipschitzOnWith_joined_closedUnitPath_of_eVariationOn_lt_top {p :
   have hjoined : Joined (circleMapHomeomorphClosedUnitPath.symm ⟨q, hq_closed⟩)
       (circleMapHomeomorphClosedUnitPath.symm ⟨p, hp⟩) :=
     (circleMapHomeomorphClosedUnitPath.symm.joined_iff).mpr
-      ((ContinuousMap.homotopicWith_iff_joined hq_closed hp).mpr hhom)
+      ((ContinuousMap.homotopicWith_iff_joined (P := fun r : C(I, M) => r 0 = r 1)
+        hq_closed hp).mpr hhom)
   refine ⟨q, hq_closed, ?_, hq_lip, hjoined⟩
   have hle : eVariationOn q univ ≤ ((eVariationOn p univ).toNNReal : ℝ≥0∞) :=
     LipschitzOnWith.eVariationOn_unitInterval_le (f := q) hq_lip
