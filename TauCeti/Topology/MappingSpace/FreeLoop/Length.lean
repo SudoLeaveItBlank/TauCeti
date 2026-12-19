@@ -31,9 +31,9 @@ factorization of a bounded-variation curve through its cumulative variation
 
 ## Main results
 
-* `TauCeti.exists_lipschitzOnWith_joined_closedUnitPath_of_eVariationOn_lt_top`: a closed path of finite
-  length `L` is joined, in the free loop space, to an `L`-Lipschitz closed path in the same free
-  homotopy class whose length is at most `L`.
+* `TauCeti.exists_lipschitzOnWith_joined_closedUnitPath_of_eVariationOn_lt_top`: a closed path of
+  finite length `L` is joined, in the free loop space, to an `L`-Lipschitz closed path in the same
+  free homotopy class whose length is at most `L`.
 * `TauCeti.freeLoopLength_symm_closedUnitPath`: the length of the free loop
   `circleMapHomeomorphClosedUnitPath.symm ⟨p, hp⟩` is the total variation of that path.
 * `TauCeti.freeLoopLength_def`: the length of a free loop is the total variation of its
@@ -229,7 +229,7 @@ theorem exists_lipschitzOnWith_joined_closedUnitPath_of_eVariationOn_lt_top {p :
       (circleMapHomeomorphClosedUnitPath.symm ⟨p, hp⟩) :=
     (circleMapHomeomorphClosedUnitPath.symm.joined_iff).mpr
       ((ContinuousMap.homotopicWith_iff_joined (P := fun r : C(I, M) => r 0 = r 1)
-        hq_closed hp).mpr hhom)
+        hq_closed hp).mp hhom)
   refine ⟨q, hq_closed, ?_, hq_lip, hjoined⟩
   have hle : eVariationOn q univ ≤ ((eVariationOn p univ).toNNReal : ℝ≥0∞) :=
     LipschitzOnWith.eVariationOn_unitInterval_le (f := q) hq_lip
