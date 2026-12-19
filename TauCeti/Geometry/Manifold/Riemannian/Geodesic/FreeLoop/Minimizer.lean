@@ -88,7 +88,8 @@ private lemma exists_lipschitzOnWith_symm_mem_pathComponent_sequence
       (∀ n, circleMapHomeomorphClosedUnitPath.symm ⟨q n, hq_closed n⟩ ∈ pathComponent γ₀) := by
   have hq_exists : ∀ n : ℕ, ∃ q : C(I, M), ∃ hq : q 0 = q 1,
       LipschitzOnWith (v n).toNNReal q univ ∧
-      Joined (circleMapHomeomorphClosedUnitPath.symm ⟨q, hq⟩) (circleMapHomeomorphClosedUnitPath.symm ⟨p n, hp n⟩) := by
+      Joined (circleMapHomeomorphClosedUnitPath.symm ⟨q, hq⟩)
+        (circleMapHomeomorphClosedUnitPath.symm ⟨p n, hp n⟩) := by
     intro n
     obtain ⟨q, hq, -, hlip, hj⟩ :=
       exists_lipschitzOnWith_joined_closedUnitPath_of_eVariationOn_lt_top (p := p n) (hp n)
@@ -96,7 +97,8 @@ private lemma exists_lipschitzOnWith_symm_mem_pathComponent_sequence
     refine ⟨q, hq, ?_, hj⟩
     simpa only [hplen n] using hlip
   choose q hq_closed hq_lip hq_joined using hq_exists
-  have hq_mem : ∀ n, circleMapHomeomorphClosedUnitPath.symm ⟨q n, hq_closed n⟩ ∈ pathComponent γ₀ := by
+  have hq_mem : ∀ n, circleMapHomeomorphClosedUnitPath.symm ⟨q n, hq_closed n⟩ ∈
+      pathComponent γ₀ := by
     intro n
     rw [mem_pathComponent_iff]
     exact (mem_pathComponent_iff.mp (hpmem n)).trans (hq_joined n).symm
@@ -141,7 +143,8 @@ private lemma mem_pathComponent_of_tendsto_uniformly
     exact eventually_atTop.mpr (hconv r hrpos)
   obtain ⟨K, hK⟩ := eventually_atTop.mp hconv_at
   have hclose : ∀ z : Circle,
-      edist (circleMapHomeomorphClosedUnitPath.symm ⟨q (φ K), hq_closed (φ K)⟩ z) (circleMapHomeomorphClosedUnitPath.symm ⟨qlim, hcl⟩ z) <
+      edist (circleMapHomeomorphClosedUnitPath.symm ⟨q (φ K), hq_closed (φ K)⟩ z)
+        (circleMapHomeomorphClosedUnitPath.symm ⟨qlim, hcl⟩ z) <
         ENNReal.ofReal r := by
     intro z
     obtain ⟨t, rfl⟩ := TauCeti.unitToCircle_surjective z
@@ -236,7 +239,8 @@ private lemma exists_lipschitz_sequence
       ENNReal.tendsto_toNNReal_iff' (a := L) hv_ne_top]
     simpa only [hL_coe] using hv_tendsto
   have hrep : ∀ n, ∃ (p : C(I, M)) (hp : p 0 = p 1),
-      eVariationOn p univ = v n ∧ circleMapHomeomorphClosedUnitPath.symm ⟨p, hp⟩ ∈ pathComponent γ₀ := by
+      eVariationOn p univ = v n ∧
+        circleMapHomeomorphClosedUnitPath.symm ⟨p, hp⟩ ∈ pathComponent γ₀ := by
     intro n
     obtain ⟨δ, hδmem, hδlen⟩ := hu_mem (n + N)
     have hp : (δ.comp TauCeti.unitToCircle) 0 = (δ.comp TauCeti.unitToCircle) 1 := by
