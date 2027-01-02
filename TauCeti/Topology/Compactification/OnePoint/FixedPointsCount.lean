@@ -25,8 +25,10 @@ the parabolic case.
 
 * `Matrix.ProjectiveSpecialLinearGroup.exists_ne_smul_eq_self_of_not_isParabolic`: a nonidentity,
   nonparabolic matrix of `SL(2, ℂ)` has two distinct boundary fixed points.
-* `OnePoint.ncard_fixedBy_psl_le_two`: a nonidentity element of `PSL(2, ℂ)` has at most two fixed
-  points on `OnePoint ℂ`.
+* `OnePoint.encard_fixedBy_psl_le_two`: a nonidentity element of `PSL(2, ℂ)` has at most two fixed
+  points on `OnePoint ℂ` (extended-cardinality form, which excludes an infinite fixed-point set).
+* `OnePoint.ncard_fixedBy_psl_le_two`: the finite-count corollary: the fixed-point set of a
+  nonidentity element is finite and has at most two elements.
 * `OnePoint.ncard_fixedBy_eq_two_of_ne_one_of_not_isParabolic`: a nonidentity, nonparabolic
   element of `PSL(2, ℂ)` has exactly two fixed points.
 -/
@@ -143,18 +145,11 @@ private lemma fixedBy_psl_eq_fixedBy_gl (A : SL(2, ℂ)) :
   ext x
   simp [MulAction.mem_fixedBy, OnePoint.pslMk_smul]
 
-/-- A nonidentity element of `PSL(2, ℂ)` has at most two fixed points on the Riemann sphere. -/
-theorem ncard_fixedBy_psl_le_two {g : PSL(2, ℂ)} (hg : g ≠ 1) :
-    (MulAction.fixedBy (OnePoint ℂ) g).ncard ≤ 2 := by
-  induction g using QuotientGroup.induction_on with | H A =>
-    have hAcenter : (A : GL (Fin 2) ℂ) ∉ Subgroup.center (GL (Fin 2) ℂ) := by
-      intro hc
-      exact hg (pslMk_eq_one_of_mem_center_GL hc)
-    rw [fixedBy_psl_eq_fixedBy_gl A]
-    exact Matrix.GeneralLinearGroup.ncard_fixedBy_le_two hAcenter
-
-/-- The `encard` form of `ncard_fixedBy_psl_le_two`. -/
-private lemma encard_fixedBy_psl_le_two {g : PSL(2, ℂ)} (hg : g ≠ 1) :
+/-- **At most two fixed points.** A nonidentity element of `PSL(2, ℂ)` has at most two fixed
+points on the Riemann sphere `OnePoint ℂ`, stated in the extended-cardinality sense
+`encard ≤ 2`: an infinite fixed-point set would have `encard = ⊤`, so this is the canonical
+upper bound and in particular excludes infinitely many fixed points. -/
+theorem encard_fixedBy_psl_le_two {g : PSL(2, ℂ)} (hg : g ≠ 1) :
     (MulAction.fixedBy (OnePoint ℂ) g).encard ≤ 2 := by
   induction g using QuotientGroup.induction_on with | H A =>
     have hAcenter : (A : GL (Fin 2) ℂ) ∉ Subgroup.center (GL (Fin 2) ℂ) := by
@@ -162,6 +157,15 @@ private lemma encard_fixedBy_psl_le_two {g : PSL(2, ℂ)} (hg : g ≠ 1) :
       exact hg (pslMk_eq_one_of_mem_center_GL hc)
     rw [fixedBy_psl_eq_fixedBy_gl A]
     exact Matrix.GeneralLinearGroup.encard_fixedBy_le_two hAcenter
+
+/-- **Finite-count corollary.** A nonidentity element of `PSL(2, ℂ)` has finitely many fixed
+points on the Riemann sphere, and at most two of them. This is the `ncard` corollary of
+`encard_fixedBy_psl_le_two`: finiteness follows from `encard ≤ 2 < ⊤`, and the count is the
+`ENat.toNat` of the extended cardinality. -/
+theorem ncard_fixedBy_psl_le_two {g : PSL(2, ℂ)} (hg : g ≠ 1) :
+    (MulAction.fixedBy (OnePoint ℂ) g).ncard ≤ 2 := by
+  rw [Set.ncard_def]
+  exact ENat.toNat_le_of_le_natCast (encard_fixedBy_psl_le_two hg)
 
 /-- A nonidentity, nonparabolic element of `PSL(2, ℂ)` has exactly two fixed points on the
 Riemann sphere. -/
