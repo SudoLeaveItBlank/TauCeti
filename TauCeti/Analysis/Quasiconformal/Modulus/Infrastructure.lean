@@ -51,7 +51,6 @@ theorem pathModulus_iUnion_le {ι : Type*} [Countable ι] (Γ : ι → Set (ℝ 
   measure_iUnion_le Γ
 
 /-- The empty family of paths has modulus `0`. -/
-@[simp]
 theorem pathModulus_empty : pathModulus (∅ : Set (ℝ → ℂ)) = 0 :=
   measure_empty
 
@@ -87,7 +86,6 @@ theorem pathModulus_joiningPaths_mono {D D' α α' β β' : Set ℂ}
   measure_mono (joiningPaths_mono hD hα hβ)
 
 /-- Joining paths through the empty set form the empty family, of modulus `0`. -/
-@[simp]
 theorem pathModulus_joiningPaths_empty (α β : Set ℂ) :
     pathModulus (joiningPaths ∅ α β) = 0 := by
   rw [joiningPaths_empty]
