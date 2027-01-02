@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.FieldTheory.KummerExtension
 public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import TauCeti.Analysis.Complex.Conformal.PivotRootCount
+public import TauCeti.Analysis.Complex.ValueDistribution.Disc.PivotMap
 
 /-!
 # The pivot fraction-sum identity
@@ -19,11 +21,14 @@ For `N ≥ 2` and `x^N ≠ 1`, the pivot rational function satisfies
 `ζ = exp (2πi/N)` is a primitive `N`th root of unity. The roots `ζ^i` (`i < N`) are the `N`
 distinct `N`th roots of unity.
 
-The proof factors `z^N - 1 = ∏_{i < N} (z - ζ^i)` and takes the logarithmic derivative at `x`:
-`logDeriv (z ↦ z^N - 1) x = N x^(N-1)/(x^N - 1)` on one hand and
-`∑_{i < N} 1/(x - ζ^i)` on the other. On the guard `x^N ≠ 1`, every factor `x - ζ^i` is nonzero,
-so the root-sum identity follows. The statement is written for the rational expression
-itself; on `x^N ≠ 1` it is the same as `pivotMap N x` from `Pivot.lean` in this package.
+Main's `TauCeti.Analysis.Complex.ValueDistribution.Disc.PivotMap` states the partial-fraction
+expansion in the `nthRootsFinset` form (`TauCeti.pivotMap_eq_div_mul_sum`). This file records the
+explicit primitive-root form over `Finset.range N`. The root-sum identity
+`∑_{i < N} 1/(x - ζ^i) = N x^(N-1)/(x^N - 1)` is proved from the factorization
+`z^N - 1 = ∏_{i < N} (z - ζ^i)` and its logarithmic derivative at `x`; the pivot identity is then
+obtained from main's `pivotMap_eq_div_mul_sum` by reindexing the `nthRootsFinset` sum over
+`Finset.range N` through the root-set equality `image_primitiveRoot_pow_eq_rootSet` and
+`primitiveRoot_pow_injOn`.
 
 ## Main results
 
@@ -45,11 +50,14 @@ namespace TauCeti
 
 /-- The primitive `N`th root of unity `ζ = exp (2πi/N)`. -/
 noncomputable def pivotRoot (N : ℕ) : ℂ :=
-  Complex.exp (2 * Real.pi * Complex.I / N)
+  Complex.exp (Complex.I * (2 * Real.pi) / N)
 
 private lemma isPrimitiveRoot_pivotRoot {N : ℕ} (hN : 0 < N) :
-    IsPrimitiveRoot (pivotRoot N) N :=
-  Complex.isPrimitiveRoot_exp N (ne_of_gt hN)
+    IsPrimitiveRoot (pivotRoot N) N := by
+  have h := Complex.isPrimitiveRoot_exp N (by omega)
+  unfold pivotRoot
+  convert h using 2
+  ring
 
 /-- The values `ζ^i` for `i < N` are distinct. -/
 theorem primitiveRoot_pow_injOn {N : ℕ} (hN : 2 ≤ N) :
@@ -104,20 +112,18 @@ theorem sum_inv_sub_primitiveRoot_eq {N : ℕ} (hN : 2 ≤ N) {x : ℂ} (hx : x 
   rw [← hlogprod, ← hPlog, hlogderiv]
 
 /-- **The pivot fraction-sum identity.** For `N ≥ 2` and `x^N ≠ 1`,
-`x^N/(x^N - 1) = (x/N) * ∑_{i < N} 1/(x - ζ^i)` with `ζ = exp (2πi/N)`. -/
+`x^N/(x^N - 1) = (x/N) * ∑_{i < N} 1/(x - ζ^i)` with `ζ = exp (2πi/N)`.
+
+This is the explicit-primitive-root form of main's
+`TauCeti.pivotMap_eq_div_mul_sum` (which sums over `Polynomial.nthRootsFinset N 1`),
+reindexed using `image_primitiveRoot_pow_eq_rootSet`. -/
 theorem pivotMap_sum_inv_eq {N : ℕ} (hN : 2 ≤ N) {x : ℂ} (hx : x ^ N ≠ 1) :
     x ^ N / (x ^ N - 1) =
       (x / (N : ℂ)) * ∑ i ∈ Finset.range N, 1 / (x - pivotRoot N ^ i) := by
-  have hNpos : 0 < N := by omega
-  have hNne : (N : ℂ) ≠ 0 := by exact_mod_cast (ne_of_gt hNpos)
-  have hpow : x ^ N = x * x ^ (N - 1) := by
-    conv_lhs => rw [show N = (N - 1) + 1 by omega]
-    rw [pow_succ]
-    ring
-  have hden' : x * x ^ (N - 1) - 1 ≠ 0 := by
-    rw [← hpow]
-    exact sub_ne_zero.mpr hx
-  rw [sum_inv_sub_primitiveRoot_eq hN hx, hpow]
-  field_simp [hNne, hden']
+  rw [← pivotMap_def, pivotMap_eq_div_mul_sum hx]
+  congr 1
+  rw [← image_primitiveRoot_pow_eq_rootSet hN, Finset.sum_image]
+  · rfl
+  · simpa only [pivotRoot] using primitiveRoot_pow_injOn hN
 
 end TauCeti
