@@ -40,7 +40,7 @@ variable {𝕜 n Γ ι κ : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n] [Gr
 /-- **Restriction to a finite-index subgroup**: if `S` is a finite generating family of `Γ`,
 `H ≤ Γ` has finite index, `T` is a finite generating family of `H`, and `ρ` is `k`-Anosov, then
 `ρ` restricted to `H` is `k`-Anosov for `T`. -/
-theorem IsKAnosov.comp_subtype_of_finiteIndex [Finite ι] [Finite κ]
+theorem IsKAnosov.comp_subtype_of_finiteIndex [Finite ι]
     (S : Group.Generators Γ ι) (H : Subgroup Γ) [H.FiniteIndex]
     (T : Group.Generators H κ) (ρ : Γ →* GL n 𝕜) (k : ℕ)
     (h : S.IsKAnosov k ρ) : T.IsKAnosov k (ρ.comp H.subtype) := by

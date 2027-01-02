@@ -97,7 +97,6 @@ theorem singularValueGap_scalar_mul (u : 𝕜ˣ) (g : GL n 𝕜) (k : ℕ) :
       simp only [singularValueGap_of_card_le hcard]
 
 /-- The singular-value gap is unchanged by scalar twisting. -/
-@[simp]
 theorem singularValueGap_scalarTwist (η : Γ →* 𝕜ˣ) (ρ : Γ →* GL n 𝕜) (γ : Γ) (k : ℕ) :
     singularValueGap k (scalarTwist η ρ γ) = singularValueGap k (ρ γ) := by
   rw [scalarTwist_apply]
