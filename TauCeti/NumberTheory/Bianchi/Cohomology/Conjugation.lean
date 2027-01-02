@@ -44,7 +44,7 @@ variable (Γ : Subgroup (GL (Fin 2) K)) (R : Type v) (A : Type w) [Semiring R]
 /-- Transport an additive character of `Γ` to `g Γ g⁻¹` by precomposition with the conjugation
 equivalence. -/
 noncomputable def conjChar (K : Type u) [Field K] (Γ : Subgroup (GL (Fin 2) K))
-    (R : Type v) (A : Type w) [Semiring R] [AddCommMonoid A] [Module R A]
+    (A : Type w) [AddCommMonoid A]
     (g : GL (Fin 2) K) (φ : Additive Γ →+ A) :
     Additive ((MulAut.conj g • Γ : Subgroup (GL (Fin 2) K))) →+ A :=
   let e := Subgroup.equivSMul (MulAut.conj g) Γ
@@ -62,14 +62,14 @@ noncomputable def conjChar (K : Type u) [Field K] (Γ : Subgroup (GL (Fin 2) K))
 @[simp]
 theorem conjChar_apply (g : GL (Fin 2) K) (φ : Additive Γ →+ A)
     (h : (MulAut.conj g • Γ : Subgroup (GL (Fin 2) K))) :
-    conjChar K Γ R A g φ (Additive.ofMul h) =
+    conjChar K Γ A g φ (Additive.ofMul h) =
       φ (Additive.ofMul ((Subgroup.equivSMul (MulAut.conj g) Γ).symm h)) :=
   by simp [conjChar]
 
 /-- The inverse transport of characters along the conjugation equivalence. -/
 private noncomputable def conjCharInv (K : Type u) [Field K]
-    (Γ : Subgroup (GL (Fin 2) K)) (R : Type v) (A : Type w) [Semiring R]
-    [AddCommMonoid A] [Module R A] (g : GL (Fin 2) K)
+    (Γ : Subgroup (GL (Fin 2) K)) (A : Type w)
+    [AddCommMonoid A] (g : GL (Fin 2) K)
     (ψ : Additive ((MulAut.conj g • Γ : Subgroup (GL (Fin 2) K))) →+ A) :
     Additive Γ →+ A :=
   let e := Subgroup.equivSMul (MulAut.conj g) Γ
@@ -84,24 +84,24 @@ private noncomputable def conjCharInv (K : Type u) [Field K]
         rfl }
 
 private lemma conjCharInv_conjChar (K : Type u) [Field K]
-    (Γ : Subgroup (GL (Fin 2) K)) (R : Type v) (A : Type w) [Semiring R]
-    [AddCommMonoid A] [Module R A] (g : GL (Fin 2) K) (φ : Additive Γ →+ A) :
-    conjCharInv K Γ R A g (conjChar K Γ R A g φ) = φ := by
+    (Γ : Subgroup (GL (Fin 2) K)) (A : Type w)
+    [AddCommMonoid A] (g : GL (Fin 2) K) (φ : Additive Γ →+ A) :
+    conjCharInv K Γ A g (conjChar K Γ A g φ) = φ := by
   ext x
   simp [conjCharInv, conjChar]
 
 private lemma conjChar_conjCharInv (K : Type u) [Field K]
-    (Γ : Subgroup (GL (Fin 2) K)) (R : Type v) (A : Type w) [Semiring R]
-    [AddCommMonoid A] [Module R A] (g : GL (Fin 2) K)
+    (Γ : Subgroup (GL (Fin 2) K)) (A : Type w)
+    [AddCommMonoid A] (g : GL (Fin 2) K)
     (ψ : Additive ((MulAut.conj g • Γ : Subgroup (GL (Fin 2) K))) →+ A) :
-    conjChar K Γ R A g (conjCharInv K Γ R A g ψ) = ψ := by
+    conjChar K Γ A g (conjCharInv K Γ A g ψ) = ψ := by
   ext h
   simp [conjCharInv, conjChar]
 
 /-- **Conjugation preserves cuspidal characters.** A character of `Γ` is cuspidal exactly when
 its conjugation transport to `g Γ g⁻¹` is cuspidal. -/
 theorem mem_cuspidalHom_conj_iff (g : GL (Fin 2) K) (φ : Additive Γ →+ A) :
-    conjChar K Γ R A g φ ∈
+    conjChar K Γ A g φ ∈
         cuspidalHom K (MulAut.conj g • Γ) R A ↔
       φ ∈ cuspidalHom K Γ R A := by
   set e := Subgroup.equivSMul (MulAut.conj g) Γ
@@ -155,7 +155,7 @@ noncomputable def cuspidalHomConj (K : Type u) [Field K]
     cuspidalHom K Γ R A ≃ₗ[R] cuspidalHom K (MulAut.conj g • Γ) R A :=
   let f : cuspidalHom K Γ R A →ₗ[R] cuspidalHom K (MulAut.conj g • Γ) R A :=
     { toFun := fun φ =>
-        ⟨conjChar K Γ R A g φ.val, (mem_cuspidalHom_conj_iff K Γ R A g φ.val).2 φ.property⟩
+        ⟨conjChar K Γ A g φ.val, (mem_cuspidalHom_conj_iff K Γ R A g φ.val).2 φ.property⟩
       map_add' := by
         intro φ ψ
         ext h
@@ -166,10 +166,10 @@ noncomputable def cuspidalHomConj (K : Type u) [Field K]
         simp [conjChar] }
   let gInv : cuspidalHom K (MulAut.conj g • Γ) R A →ₗ[R] cuspidalHom K Γ R A :=
     { toFun := fun ψ =>
-        ⟨conjCharInv K Γ R A g ψ.val, by
-          have hmem : conjChar K Γ R A g (conjCharInv K Γ R A g ψ.val) = ψ.val :=
-            conjChar_conjCharInv K Γ R A g ψ.val
-          exact (mem_cuspidalHom_conj_iff K Γ R A g (conjCharInv K Γ R A g ψ.val)).1 (by
+        ⟨conjCharInv K Γ A g ψ.val, by
+          have hmem : conjChar K Γ A g (conjCharInv K Γ A g ψ.val) = ψ.val :=
+            conjChar_conjCharInv K Γ A g ψ.val
+          exact (mem_cuspidalHom_conj_iff K Γ R A g (conjCharInv K Γ A g ψ.val)).1 (by
             rw [hmem]
             exact ψ.property)⟩
       map_add' := by
@@ -183,15 +183,15 @@ noncomputable def cuspidalHomConj (K : Type u) [Field K]
   LinearEquiv.ofLinearMap f gInv
     (by
       ext ψ
-      simp [f, gInv, conjChar_conjCharInv K Γ R A])
+      simp [f, gInv, conjChar_conjCharInv K Γ A])
     (by
       ext φ
-      simp [f, gInv, conjCharInv_conjChar K Γ R A])
+      simp [f, gInv, conjCharInv_conjChar K Γ A])
 
 /-- The linear equivalence `cuspidalHomConj` acts on a character by `conjChar`. -/
 @[simp]
 theorem cuspidalHomConj_apply (g : GL (Fin 2) K) (φ : cuspidalHom K Γ R A) :
-    (cuspidalHomConj K Γ R A g φ).val = conjChar K Γ R A g φ.val :=
+    (cuspidalHomConj K Γ R A g φ).val = conjChar K Γ A g φ.val :=
   by simp [cuspidalHomConj]
 
 /-- Conjugation preserves the `R`-rank of the cuspidal character module. -/

@@ -88,7 +88,7 @@ private lemma conjDiagEquiv_apply_coe (𝔫 : Ideal A) (𝔞 : FractionalIdeal A
 
 /-- Transport a character of `Γ₀(𝔫, 𝔞)` to `Γ₀(𝔫, x𝔞)` along `conjDiagEquiv`. -/
 noncomputable def diagChar (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
-    (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
+    (M : Type z) [AddCommMonoid M]
     (φ : Additive (Gamma0Component 𝔫 𝔞) →+ M) :
     Additive (Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) →+ M :=
   let e := conjDiagEquiv 𝔫 𝔞 x
@@ -104,7 +104,7 @@ noncomputable def diagChar (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x :
 
 /-- The inverse transport of characters along `conjDiagEquiv`. -/
 private noncomputable def diagCharInv (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
-    (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
+    (M : Type z) [AddCommMonoid M]
     (ψ : Additive (Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) →+ M) :
     Additive (Gamma0Component 𝔫 𝔞) →+ M :=
   let e := conjDiagEquiv 𝔫 𝔞 x
@@ -119,32 +119,32 @@ private noncomputable def diagCharInv (𝔫 : Ideal A) (𝔞 : FractionalIdeal A
         rfl }
 
 private lemma diagChar_apply (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
-    (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
+    (M : Type z) [AddCommMonoid M]
     (φ : Additive (Gamma0Component 𝔫 𝔞) →+ M)
     (h' : Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) :
-    diagChar 𝔫 𝔞 x R M φ (Additive.ofMul h') =
+    diagChar 𝔫 𝔞 x M φ (Additive.ofMul h') =
       φ (Additive.ofMul ((conjDiagEquiv 𝔫 𝔞 x).symm h')) := by
   simp [diagChar]
 
 private lemma diagCharInv_apply (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
-    (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
+    (M : Type z) [AddCommMonoid M]
     (ψ : Additive (Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) →+ M)
     (h : Gamma0Component 𝔫 𝔞) :
-    diagCharInv 𝔫 𝔞 x R M ψ (Additive.ofMul h) =
+    diagCharInv 𝔫 𝔞 x M ψ (Additive.ofMul h) =
       ψ (Additive.ofMul (conjDiagEquiv 𝔫 𝔞 x h)) := by
   simp [diagCharInv]
 
 private lemma diagCharInv_diagChar (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
-    (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
+    (M : Type z) [AddCommMonoid M]
     (φ : Additive (Gamma0Component 𝔫 𝔞) →+ M) :
-    diagCharInv 𝔫 𝔞 x R M (diagChar 𝔫 𝔞 x R M φ) = φ := by
+    diagCharInv 𝔫 𝔞 x M (diagChar 𝔫 𝔞 x M φ) = φ := by
   ext h
   simp [diagCharInv, diagChar]
 
 private lemma diagChar_diagCharInv (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
-    (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
+    (M : Type z) [AddCommMonoid M]
     (ψ : Additive (Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) →+ M) :
-    diagChar 𝔫 𝔞 x R M (diagCharInv 𝔫 𝔞 x R M ψ) = ψ := by
+    diagChar 𝔫 𝔞 x M (diagCharInv 𝔫 𝔞 x M ψ) = ψ := by
   ext h'
   simp [diagCharInv, diagChar]
 
@@ -153,7 +153,7 @@ private lemma diagChar_diagCharInv (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰
 private theorem mem_cuspidalHom_diag_iff (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
     (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
     (φ : Additive (Gamma0Component 𝔫 𝔞) →+ M) :
-    diagChar 𝔫 𝔞 x R M φ ∈
+    diagChar 𝔫 𝔞 x M φ ∈
         Bianchi.cuspidalHom K (Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) R M ↔
       φ ∈ Bianchi.cuspidalHom K (Gamma0Component 𝔫 𝔞) R M := by
   set d : GL (Fin 2) K := Matrix.GeneralLinearGroup.diagonal ![1, x]
@@ -209,7 +209,7 @@ noncomputable def cuspidalHomConjDiag (𝔫 : Ideal A) (𝔞 : FractionalIdeal A
   let f : Bianchi.cuspidalHom K (Gamma0Component 𝔫 𝔞) R M →ₗ[R]
       Bianchi.cuspidalHom K (Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) R M :=
     { toFun := fun φ =>
-        ⟨diagChar 𝔫 𝔞 x R M φ.val,
+        ⟨diagChar 𝔫 𝔞 x M φ.val,
           (mem_cuspidalHom_diag_iff 𝔫 𝔞 x R M φ.val).2 φ.property⟩
       map_add' := by
         intro φ ψ
@@ -222,10 +222,10 @@ noncomputable def cuspidalHomConjDiag (𝔫 : Ideal A) (𝔞 : FractionalIdeal A
   let gInv : Bianchi.cuspidalHom K (Gamma0Component 𝔫 (spanSingleton A⁰ (x : K) * 𝔞)) R M →ₗ[R]
       Bianchi.cuspidalHom K (Gamma0Component 𝔫 𝔞) R M :=
     { toFun := fun ψ =>
-        ⟨diagCharInv 𝔫 𝔞 x R M ψ.val, by
-          have hmem : diagChar 𝔫 𝔞 x R M (diagCharInv 𝔫 𝔞 x R M ψ.val) = ψ.val :=
-            diagChar_diagCharInv 𝔫 𝔞 x R M ψ.val
-          exact (mem_cuspidalHom_diag_iff 𝔫 𝔞 x R M (diagCharInv 𝔫 𝔞 x R M ψ.val)).1 (by
+        ⟨diagCharInv 𝔫 𝔞 x M ψ.val, by
+          have hmem : diagChar 𝔫 𝔞 x M (diagCharInv 𝔫 𝔞 x M ψ.val) = ψ.val :=
+            diagChar_diagCharInv 𝔫 𝔞 x M ψ.val
+          exact (mem_cuspidalHom_diag_iff 𝔫 𝔞 x R M (diagCharInv 𝔫 𝔞 x M ψ.val)).1 (by
             rw [hmem]
             exact ψ.property)⟩
       map_add' := by
@@ -239,12 +239,12 @@ noncomputable def cuspidalHomConjDiag (𝔫 : Ideal A) (𝔞 : FractionalIdeal A
   LinearEquiv.ofLinearMap f gInv
     (by
       ext ψ h
-      change diagChar 𝔫 𝔞 x R M (diagCharInv 𝔫 𝔞 x R M ψ.val) (Additive.ofMul h) =
+      change diagChar 𝔫 𝔞 x M (diagCharInv 𝔫 𝔞 x M ψ.val) (Additive.ofMul h) =
         ψ.val (Additive.ofMul h)
       rw [diagChar_diagCharInv])
     (by
       ext φ h
-      change diagCharInv 𝔫 𝔞 x R M (diagChar 𝔫 𝔞 x R M φ.val) (Additive.ofMul h) =
+      change diagCharInv 𝔫 𝔞 x M (diagChar 𝔫 𝔞 x M φ.val) (Additive.ofMul h) =
         φ.val (Additive.ofMul h)
       rw [diagCharInv_diagChar])
 
@@ -253,7 +253,7 @@ noncomputable def cuspidalHomConjDiag (𝔫 : Ideal A) (𝔞 : FractionalIdeal A
 theorem cuspidalHomConjDiag_apply (𝔫 : Ideal A) (𝔞 : FractionalIdeal A⁰ K) (x : Kˣ)
     (R : Type w) (M : Type z) [Semiring R] [AddCommMonoid M] [Module R M]
     (φ : Bianchi.cuspidalHom K (Gamma0Component 𝔫 𝔞) R M) :
-    (cuspidalHomConjDiag 𝔫 𝔞 x R M φ).val = diagChar 𝔫 𝔞 x R M φ.val :=
+    (cuspidalHomConjDiag 𝔫 𝔞 x R M φ).val = diagChar 𝔫 𝔞 x M φ.val :=
   by simp [cuspidalHomConjDiag]
 
 /-- **Cuspidal cohomology under the diagonal component conjugation.** For trivial coefficients
