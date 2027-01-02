@@ -262,10 +262,10 @@ theorem iSupIndep_prymIsotypic (hφ : Function.Surjective φ)
     (ρ := φ.kerCharacterConjugationRepresentation ℂ ℂ hφ) (σ := σ) hσ
   simpa only [prymIsotypic_eq_isotypicComponent φ hφ] using h
 
-/-- **Maschke decomposition for Prym cohomology.** For finite `H` and surjective `φ`, if the
-family `σ` contains a representative of every irreducible representation of `H`, then
-`Hom(ker φ, ℂ)` is the sum of the `prymIsotypic φ (σ i)`. -/
-theorem iSup_prymIsotypic_eq_top [Finite H] [NeZero (Nat.card H : ℂ)]
+/-- **Maschke decomposition for Prym cohomology.** For `H` with `Nat.card H ≠ 0` (equivalently
+finite `H`) and surjective `φ`, if the family `σ` contains a representative of every irreducible
+representation of `H`, then `Hom(ker φ, ℂ)` is the sum of the `prymIsotypic φ (σ i)`. -/
+theorem iSup_prymIsotypic_eq_top [NeZero (Nat.card H : ℂ)]
     (hφ : Function.Surjective φ) (σ : ∀ i, Representation ℂ H (W i))
     (hσ : ∀ U : Subrepresentation (φ.kerCharacterConjugationRepresentation ℂ ℂ hφ),
       U.toRepresentation.IsIrreducible → ∃ i, Nonempty (U.toRepresentation.Equiv (σ i))) :
